@@ -1,0 +1,3 @@
+# Prior art
+
+2026-12-02: bounded English searches for record ages, finite follow-up, censored renewal rankings, longest interval, Scheffer and Pitman-Yor. Sources retrieved: Szabo and Veto arXiv:1510.01152 (2016), Basrak arXiv:1504.03897 (2015), Scheffer DOI 10.1016/0304-4149(95)91544-B, Pitman and Yor 1997 relative excursion lengths. These sources establish substantial endpoint rank and joint renewal-limit theory. Our finite-horizon question with fixed completed set is an extension, not the original authors' endpoint question. No matching finite-horizon formula located in bounded results; no exhaustive priority certification. The Sparre Andersen lifetime law is credited. No claim for general correlated dry spells or empirical precipitation rates.

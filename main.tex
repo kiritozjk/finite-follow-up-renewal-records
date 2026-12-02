@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Finite follow-up and missed long-lived records in renewal processes}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 2, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed observation time, an ongoing renewal interval can ultimately rank among the longest intervals even though its presently observed age is too short. We quantify the false-negative probability after a finite additional observation horizon, keeping the comparison set of completed intervals fixed at the original time. For arbitrary iid positive integer lifetimes we give an exact finite inclusion--exclusion formula, with ties counted in favor of the current interval. For records of a continuous symmetric random walk, an additional horizon of at least half the original time yields a simple sum and the limiting miss probability \((2\pi)^{-1}\log((1+h)^2/(4h))\), where \(h\) is the horizon ratio between one half and one. In particular the limiting unconditional miss probability at \(h=1/2\) is about \(1.8746\%\). These results concern a finite-horizon interpolation rather than the previously studied endpoint rankings.
+\end{abstract}
+\section{Observation protocol}
+Let \((\tau_i)_{i\geq1}\) be iid proper positive integer lifetimes with mass \(f_j=\Pr(\tau=j)\), tail \(q_j=\Pr(\tau>j)\), and \(q_0=1\). The renewal epochs are partial sums, including the initial epoch zero. At integer time \(n\geq0\), let \(a\) be the age and \(T>a\) the full lifetime of the interval containing \(n\) (an interval starting exactly at \(n\) has age zero). Keep the completed lifetimes at time \(n\) as the comparison set. After \(H\geq0\) additional steps we observe \(\min(T,a+H)\); subsequent intervals do not enter the comparison. A lifetime ranks in the top \(k\geq1\) if at most \(k-1\) completed intervals are strictly longer, so ties qualify.
+Write \(D_{k,n}(H)\) for the probability that the full lifetime qualifies but the finite-horizon observation does not. This is an unconditional probability over all paths, not a conditional error rate among qualifying paths.
+
+\begin{theorem}
+Let \(F(z)=\sum_{j\geq1}f_jz^j\) and \(U(z)=(1-F(z))^{-1}\), as formal power series. Define
+\begin{align*}
+ I_r={}&\sum_{\substack{a\geq0,\ j_1,\ldots,j_r>a+H\\ a+\sum_i j_i\leq n}}
+ \left(\prod_i f_{j_i}\right)q_{\min_i j_i-1}\\
+ &\hspace{12mm}\times[z^{n-a-\sum_i j_i}]U(z)^{r+1}.
+\end{align*}
+Then
+\begin{equation}\label{general}
+ D_{k,n}(H)=\sum_{r=k}^{\lfloor n/(H+1)\rfloor}
+ (-1)^{r-k}\binom{r-1}{k-1}I_r .
+\end{equation}
+In particular \(k(H+1)>n\) implies zero misses.
+\end{theorem}
+\begin{proof}
+Let \(N_x\) be the number of completed intervals longer than \(x\). If fewer than \(k\) intervals have completed, the current interval always qualifies. Otherwise let \(m\) denote the \(k\)-th largest completed lifetime, counting multiplicities. Conditional on the completed history and current survival, the miss probability is \(\mathbf1_{\{m>a+H\}}q_{m-1}/q_a\), on histories with \(q_a>0\). Indeed the event is \(m>a+H\) and \(T\geq m\). There are no false positives since the observed age never exceeds \(T\).
+
+On \(T\geq a+H\), the miss indicator is
+\(\mathbf1_{\{N_{a+H}\geq k\}}-\mathbf1_{\{N_T\geq k\}}\);
+on \(T<a+H\) it is zero. Use the finite identity
+\[
+ \mathbf1_{\{b\geq k\}}=\sum_{r=k}^b(-1)^{r-k}\binom{r-1}{k-1}\binom br .
+\]
+The difference for a given \(r\)-subset counts exactly the event that all its lengths exceed \(a+H\) and \(T\geq\min_i j_i\). This condition itself implies \(T>a+H\). Mark the \(r\) distinct completed intervals in time order. The unmarked intervals in the \(r+1\) intervening segments have generating function \(U^{r+1}\), including empty segments. The marked intervals have mass \(\prod_i f_{j_i}\), and survival of the current interval to at least their minimum contributes \(q_{\min_i j_i-1}\). This is the unconditional mass, already incorporating survival to age \(a\), so no division by \(q_a\) is needed in the sum. Each subset is counted once, not \(r!\) times. Summing over ages and marked lengths proves \eqref{general}. Each marked length is at least \(H+1\), so the sum terminates at the stated bound.
+\end{proof}
+\section{Symmetric random-walk records}
+For a random walk with iid continuous symmetric increments, strict ascending record times form a renewal process with
+\[
+ q_j=4^{-j}\binom{2j}{j},\qquad f_j=q_{j-1}/(2j)\quad(j\geq1),
+\]
+by the classical Sparre Andersen survival formula (see \cite{sv}). In particular \(U(z)=(1-z)^{-1/2}\). The lifetimes are almost surely finite. For \(k=1\) and integer \(H\geq\lfloor n/2\rfloor\), at most one completed interval can exceed \(a+H\), since two would already exceed the available total duration. Therefore only \(r=1\) contributes, and \([z^b]U^2=1\) for \(b\geq0\). For a marked length \(j\), the possible ages range from zero through \(\min(j-H-1,n-j)\), inclusive. Thus
+\begin{equation}\label{single}
+ D_{1,n}(H)=\sum_{j=H+1}^n \min(j-H,n-j+1)\frac{q_{j-1}^2}{2j}.
+\end{equation}
+An empty sum is zero. In particular tracking for \(n\) extra steps suffices for every path.
+\begin{theorem}
+If \(H=H_n\geq0\) and \(H_n/n\to h\in[1/2,1]\), then
+\[
+ \lim_{n\to\infty}D_{1,n}(H_n)=
+ \frac1{2\pi}\log\frac{(1+h)^2}{4h}.
+\]
+For \(H/n\in[1/2,1]\) the difference between the finite probability and this function at \(H/n\) is uniformly \(O(1/n)\). If \(H=n-d,\ 1\leq d=o(n)\), then
+\[
+ D_{1,n}(n-d)=\frac{\lfloor(d+1)^2/4\rfloor}{2\pi n^2}
+ \left(1+O((d+1)/n)\right).
+\]
+\end{theorem}
+\begin{proof}
+By Stirling's formula, \(q_{j-1}^2/(2j)=(2\pi j^2)^{-1}(1+O(1/j))\). For \(H/n\geq1/2\), all summands have \(j>n/2\). Removing the \(+1\) from the second weight and replacing the mass by its Stirling approximation costs \(O(1/n)\), uniformly. The resulting sum is a Riemann sum of a piecewise Lipschitz function with uniformly bounded Lipschitz constant on the integration interval, so
+\[
+ D_{1,n}(H)=\frac1{2\pi}\int_{H/n}^1
+ \frac{\min(x-H/n,1-x)}{x^2}\,dx+O(1/n).
+\]
+Splitting at \((1+H/n)/2\) gives the logarithm. The same estimate works for \(H=\lfloor n/2\rfloor\), allowing a lower integration bound within \(1/n\) of \(1/2\).
+
+For the boundary \(h=1/2\) approached from below with \(H<H_0=\lfloor n/2\rfloor\), write \(M\) for the maximum completed length (zero if none). The difference \(D_{1,n}(H)-D_{1,n}(H_0)\) is the probability of \(T\geq M\) and \(a+H<M\leq a+H_0\). Mark any completed interval of length \(M\) and upper-bound by counting all such candidates, which can only increase the probability. For each marked length \(j\), there are at most \(H_0-H\) allowed ages, and \(U^2\) has coefficient one. Consequently the difference is at most
+\[
+ (H_0-H)\sum_{j\geq H+1} f_j q_{j-1}
+ = O((H_0-H)/n)=o(1).
+\]
+Here \(H/n\to1/2\) and the summands are \(O(j^{-2})\). This also handles sequences oscillating across the half-horizon boundary. When \(h=1\), horizons greater than \(n\) give exactly zero. Finally for \(H=n-d\) each \(j\) in \eqref{single} is within \(d\) of \(n\), and the weights sum to \(\lfloor(d+1)^2/4\rfloor\). The uniform relative Stirling error then gives the last formula.
+\end{proof}
+\section{Checks, interpretation and prior work}
+For \(H/n=1/2\) the limit is \(\log(9/8)/(2\pi)\), about \(1.8746\%\); for \(H/n=3/4\) it is \(\log(49/48)/(2\pi)\), about \(0.3282\%\). Both have all trajectories in the denominator. For \(n=4,H=2\) the finite miss probability is \(73/2048\). The accompanying exact rational script independently compares the marked-interval formula to a direct recursion on completed lifetimes retaining the top \(k\) lengths. It covers 480 cases with small \(n,H,k\), including repeated lengths and zero masses, and separately checks the half-horizon expression. These checks corroborate the analytical proof.
+
+Rankings of the current age and the final full lifetime are established topics in renewal and excursion theory \cite{sv,basrak,scheffer,py}. In particular the joint renewal limit of \cite{basrak} addresses the completed intervals, age and residual lifetime relevant to the historical full-lifetime ranking problem. We do not claim to originate those endpoint results. Our contribution is the finite-horizon false-negative probability relative to the frozen comparison set and the special closed form for the intermediate regime. Bounded English searches for finite follow-up, censored renewal rankings and record lifetimes did not locate this exact formula; this is not exhaustive priority certification.
+
+The model can serve as a synthetic benchmark for ongoing dry spells at the edge of a forecast verification window. Independent integer lifetimes and the chosen renewal clock are essential. Real rainfall data may require wet-period durations, dependent spells or distinct start-selection mechanisms; the numerical percentages are not empirical climate estimates. No external peer review or certified worldwide priority is claimed. Astra supplied the initial proof; ChatGPT independently reviewed it, added the half-horizon boundary argument, verified calculations and drafted the note. AI systems are not scholarly authors.
+\begin{thebibliography}{9}
+\bibitem{sv} R. Szab\'o and B. Vet\H{o}. Ages of records in random walks. \emph{J. Stat. Phys.} 165 (2016), 1086--1101. \url{https://arxiv.org/abs/1510.01152}.
+\bibitem{basrak} B. Basrak. Limits of renewal processes and Pitman--Yor distribution. \url{https://arxiv.org/abs/1504.03897}, 2015, Theorem 3.1 and Corollary 3.1.
+\bibitem{scheffer} C. L. Scheffer. The rank of the present excursion. \emph{Stochastic Process. Appl.} 55 (1995), 101--118. \url{https://doi.org/10.1016/0304-4149(95)91544-B}.
+\bibitem{py} J. Pitman and M. Yor. On the relative lengths of excursions derived from a stable subordinator. \emph{S\'eminaire de Probabilit\'es XXXI} (1997), 287--305. \url{https://www.numdam.org/item/SPS_1997__31__287_0/}.
+\end{thebibliography}
+\end{document}

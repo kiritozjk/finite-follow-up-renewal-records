@@ -1,0 +1,5 @@
+﻿R20 v0.1, 2026-12-02. Exact rational checks; finite corroboration only.
+
+Exact rank comparisons: 480
+Half-horizon closed-form checks: 54
+All assertions passed.
