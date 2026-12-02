@@ -1,0 +1,22 @@
+{
+  "title": "Finite follow-up and missed long-lived records in renewal processes",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We quantify the unconditional false-negative probability of identifying an ongoing renewal interval as a top-k lifetime after finite additional observation, holding the completed comparison set fixed. An exact marked-renewal inclusion-exclusion formula holds for arbitrary iid positive integer lifetimes. For symmetric continuous random-walk records and horizon ratio h in [1/2,1], the limiting top-one miss probability is log((1+h)^2/(4h))/(2 pi), with uniform O(1/n) error when the ratio is at least one half. The near-full-horizon regime has an explicit discrete expansion. No external peer review, empirical climate validation or certified global priority is claimed.</p><p>Astra and ChatGPT assisted with proof development, verification and writing; AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0; original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "renewal theory",
+    "record lifetimes",
+    "finite follow-up",
+    "random walks"
+  ]
+}
